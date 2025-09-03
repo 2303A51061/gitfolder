@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Delivery</title>
+  <style>
+    body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f9fafc; }
+    .navbar { background:#f32c2c; display:flex; justify-content:space-between; align-items:center; padding:16px 32px; }
+    .navbar h1 { color:#fff; margin:0; font-size:1.7rem; letter-spacing:1px;}
+    .nav-links { display:flex; gap:32px;}
+    .nav-links a { color:#fff; text-decoration:none; font-weight:500; font-size:1rem; transition:.2s;}
+    .nav-links a:hover { text-decoration:underline; }
+    .nav-btn { background:#fff; color:#f32c2c; border:none; padding:8px 24px; border-radius:6px; font-weight:500; cursor:pointer; transition:.2s;}
+    .nav-btn:hover { background:#ffdddd;}
+    .container { max-width:520px; background:#fff; margin:30px auto; border-radius:14px; box-shadow:0 2px 16px #e1e1e1; padding:32px;}
+    .center { text-align:center;}
+    input, select { width:100%; margin:12px 0 24px 0; padding:11px; font-size:15px; border-radius:8px; border:1px solid #ddd; box-sizing:border-box;}
+    label { display:block; margin:8px 0 3px 0; font-weight:500;}
+    button, .profile-btn { background:#f32c2c; color:#fff; border:none; border-radius:8px; padding:13px; font-size:1rem; width:100%; cursor:pointer;}
+    button:hover, .profile-btn:hover { background:#bb1a1a;}
+    .hide { display:none; }
+    .row { display:flex; gap:24px; flex-wrap:wrap;}
+    .pizza-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:22px; margin:24px 0;}
+    .pizza-card { background:#fff5f1; padding:15px; border-radius:14px; box-shadow:0 2px 15px #eee; text-align:center;}
+    .pizza-card img {width:82px; height:82px; border-radius:50%; object-fit:cover; margin:7px 0;}
+    .pizza-card h4 {margin:10px 0 5px 0; font-size:1.19rem;}
+    .pizza-card p {margin:0 0 9px 0; font-size:14px; color:#444;}
+    .profile-img {width:110px; height:110px; object-fit:cover; border-radius:50%; display:block; margin:auto;}
+    .profile-pic-btn {background:#f32c2c; color:#fff; border:none; border-radius:7px; padding:7px 14px; margin:10px auto 19px; display:block; cursor:pointer;}
+    .profile-fields { text-align:left; margin-top:18px;}
+    .error { color:#ff2525; font-size:15px; margin:0 0 16px 0;}
+    @media(max-width:600px){
+      .container{padding:18px 5px;}
+      .navbar{flex-direction:column; gap:10px;}
+      .nav-links{flex-direction:column; gap:8px;}
+      .center{font-size:15px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>PizzaDelivery</h1>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('menu')">Menu</a>
+      <a href="#" onclick="showSection('register')">Register</a>
+      <a href="#" onclick="showSection('login')">Login</a>
+      <a href="#" onclick="showProfile()" id="profile-nav" style="display:none;">Profile</a>
+    </div>
+    <button class="nav-btn" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+  </div>
+
+  <!-- Home Section -->
+  <div class="container" id="home">
+    <div class="center">
+      <h2>Welcome to PizzaDelivery</h2>
+      <p class="center">Order hot, fresh pizzas delivered right at your doorstep.<br>
+         Sign up and login to place orders and view your profile.</p>
+      <img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?w=300" alt="Pizza Shop" style="width:80%;max-width:330px;border-radius:10px;margin:18px 0;">
+    </div>
+  </div>
+
+  <!-- Menu Section -->
+  <div class="container hide" id="menu">
+    <div class="center"><h2>Pizza Menu</h2></div>
+    <div class="pizza-list">
+      <div class="pizza-card">
+        <img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg" alt="Margherita Pizza">
+        <h4>Margherita Pizza</h4>
+        <p>Classic delight with cheese & fresh basil.</p>
+        <b>₹299</b>
+      </div>
+      <div class="pizza-card">
+        <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg" alt="Pepperoni Pizza">
+        <h4>Pepperoni Pizza</h4>
+        <p>Loaded with spicy pepperoni & cheese.</p>
+        <b>₹349</b>
+      </div>
+      <div class="pizza-card">
+        <img src="https://images.pexels.com/photos/1435907/pexels-photo-1435907.jpeg" alt="Veggie Pizza">
+        <h4>Veggie Supreme</h4>
+        <p>Loaded with veggies & melting cheese.</p>
+        <b>₹319</b>
+      </div>
+      <div class="pizza-card">
+        <img src="https://images.pexels.com/photos/774487/pexels-photo-774487.jpeg" alt="Chicken Pizza">
+        <h4>Chicken Tikka</h4>
+        <p>Indulgent treat with spicy chicken pieces.</p>
+        <b>₹379</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registration Form Section -->
+  <div class="container hide" id="register">
+    <div class="center"><h2>Register Account</h2></div>
+    <form id="regForm">
+      <div class="error" id="regError"></div>
+      <label for="regUsername">Username</label>
+      <input type="text" id="regUsername" required>
+      <label for="regEmail">Email</label>
+      <input type="email" id="regEmail" required>
+      <label for="regPassword">Password</label>
+      <input type="password" id="regPassword" required>
+      <label for="regConfirmPassword">Confirm Password</label>
+      <input type="password" id="regConfirmPassword" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <!-- Login Form Section -->
+  <div class="container hide" id="login">
+    <div class="center">
+      <h2>Login to PizzaDelivery</h2>
+    </div>
+    <form id="loginForm">
+      <div class="error" id="loginError"></div>
+      <label for="loginUsername">Username/Email</label>
+      <input type="text" id="loginUsername" required>
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- Profile Page Section -->
+  <div class="container hide" id="profile">
+    <div class="center">
+      <h2>Your Profile</h2>
+      <img src="https://icon-library.com/images/default-profile-icon/default-profile-icon-24.jpg" alt="Profile Picture" id="profilePic" class="profile-img">
+      <input type="file" accept="image/*" id="profilePicInput" class="hide">
+      <button class="profile-pic-btn" onclick="document.getElementById('profilePicInput').click();">Change Profile Picture</button>
+    </div>
+    <div class="profile-fields">
+      <label>Username</label>
+      <div id="profileUsername" style="margin-bottom:11px;color:#233"></div>
+      <label>Email</label>
+      <div id="profileEmail" style="margin-bottom:11px;color:#233"></div>
+    </div>
+    <button class="profile-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="center" style="color:#999;padding:35px 2px 15px;">
+    &copy; 2025 PizzaDelivery. Developed for demo purpose.
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Section hide/show logic
+    function showSection(section) {
+      ['home','menu','register','login','profile'].forEach(id => {
+        document.getElementById(id).classList.add('hide');
+      });
+      document.getElementById(section).classList.remove('hide');
+    }
+    function showProfile(){
+      showSection('profile')
+      loadProfile();
+    }
+
+    // Registration logic
+    document.getElementById('regForm').onsubmit = function(e){
+      e.preventDefault();
+      let username = document.getElementById('regUsername').value.trim();
+      let email = document.getElementById('regEmail').value.trim();
+      let pwd = document.getElementById('regPassword').value;
+      let cpwd = document.getElementById('regConfirmPassword').value;
+      let errMsg = '';
+      if(username.length < 3) errMsg += "Username must be at least 3 characters.<br>";
+      if(!email.match(/^\S+@\S+\.\S+$/)) errMsg += "Invalid email address.<br>";
+      if(pwd.length < 5) errMsg += "Password minimum 5 characters.<br>";
+      if(pwd !== cpwd) errMsg += "Passwords do not match.<br>";
+      document.getElementById('regError').innerHTML = errMsg;
+      if(errMsg === '') {
+        localStorage.setItem('pizzaUser', JSON.stringify({username, email, pwd, profilePic:""}));
+        alert("Registration successful! Please login.");
+        showSection('login');
+      }
+    };
+
+    // Login logic
+    document.getElementById('loginForm').onsubmit = function(e){
+      e.preventDefault();
+      let u = document.getElementById('loginUsername').value.trim();
+      let pwd = document.getElementById('loginPassword').value;
+      let user = JSON.parse(localStorage.getItem('pizzaUser') || '{}');
+      let errMsg = '';
+      if( (!user.username && !user.email) || (!user.pwd) ) {
+        errMsg = "No user found. Please register first.<br>";
+      }
+      if(errMsg==="") {
+        if((u === user.username || u === user.email) && pwd === user.pwd){
+          sessionStorage.setItem('pizzaLoggedIn','1');
+          showProfile();
+          document.getElementById('profile-nav').style.display="inline";
+          document.getElementById('logoutBtn').style.display="inline";
+        }else{
+          errMsg = "Incorrect credentials.<br>";
+        }
+      }
+      document.getElementById('loginError').innerHTML = errMsg;
+    };
+
+    // Show/hide navbar profile link
+    function checkLogin(){
+      if(sessionStorage.getItem('pizzaLoggedIn')==='1'){
+        document.getElementById('profile-nav').style.display="inline";
+        document.getElementById('logoutBtn').style.display="inline";
+      }else{
+        document.getElementById('profile-nav').style.display="none";
+        document.getElementById('logoutBtn').style.display="none";
+      }
+    }
+    checkLogin();
+
+    // Profile data display
+    function loadProfile(){
+      let user = JSON.parse(localStorage.getItem('pizzaUser') || '{}');
+      document.getElementById('profileUsername').innerText = user.username?user.username:'--';
+      document.getElementById('profileEmail').innerText = user.email?user.email:'--';
+      let pic = user.profilePic?user.profilePic:"https://icon-library.com/images/default-profile-icon/default-profile-icon-24.jpg";
+      document.getElementById('profilePic').src = pic;
+    }
+
+    // Profile picture upload
+    document.getElementById('profilePicInput').addEventListener('change', function(e){
+      let file = e.target.files;
+      if(!file) return;
+      let reader = new FileReader();
+      reader.onload = function(evt){
+        document.getElementById('profilePic').src = evt.target.result;
+        let user = JSON.parse(localStorage.getItem('pizzaUser') || '{}');
+        user.profilePic = evt.target.result;
+        localStorage.setItem('pizzaUser', JSON.stringify(user));
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Logout logic
+    function logout(){
+      sessionStorage.removeItem('pizzaLoggedIn');
+      checkLogin();
+      showSection('home');
+    }
+
+    // Initial section
+    showSection('home');
+  </script>
+</body>
+</html>
